@@ -16,7 +16,6 @@ class NakliLLM:
     print('LLM created')
 
   def predict(self, prompt):
-
     response_list = [
         'Delhi is the capital of India',
         'IPL is a cricket league',
