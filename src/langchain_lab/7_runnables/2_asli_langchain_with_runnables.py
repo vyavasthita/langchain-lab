@@ -1,6 +1,6 @@
 from importlib import import_module
 
-langchain_base = import_module("langchain_lab.7_runnables.asli_langchain_base")
+langchain_base = import_module("langchain_lab.7_runnables.0_asli_langchain_base")
 NakliPromptTemplate = langchain_base.NakliPromptTemplate
 NakliLLM = langchain_base.NakliLLM
 NakliStrOutputParser = langchain_base.NakliStrOutputParser
