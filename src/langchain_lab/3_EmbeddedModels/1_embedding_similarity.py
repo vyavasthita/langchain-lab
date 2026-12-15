@@ -1,5 +1,4 @@
 import os
-from langchain_groq import ChatGroq
 from sklearn.metrics.pairwise import cosine_similarity
 from langchain_community.embeddings import FastEmbedEmbeddings
 
