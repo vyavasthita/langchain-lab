@@ -49,6 +49,9 @@ class YouTubeChatBot:
         self._vector_store: VectorStore = FAISS.from_documents(documents=documents, embedding=self._embedding_model)
         # print(self._vector_store.index_to_docstore_id)
 
+    def format_documents(self, documents: List[Document]):
+        return "\n\n".join(document.page_content for document in documents)
+
     def retrieve_documents(self, query: str, search_type="similarity", search_kwargs={"k": 4}) -> List[Document]:
         retriever = self._vector_store.as_retriever(search_type=search_type, search_kwargs=search_kwargs)
         documents: List[Document] = retriever.invoke(query)
@@ -92,7 +95,7 @@ if __name__ == '__main__':
     question = "What is logic to magic?"
     retrieved_documents: List[Document] = youtube_chatbot.retrieve_documents(query=question)
 
-    context = "\n\n".join(document.page_content for document in retrieved_documents)
+    context = youtube_chatbot.format_documents(retrieved_documents)
 
     # Step 3: Augmentation
     youtube_chatbot.initialize_llm()
