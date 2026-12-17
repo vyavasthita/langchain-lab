@@ -6,6 +6,11 @@ Without this InjectedToolArg, LLM may not call our get_conversion_factor to get
 the real factor value, rathar it will use its own past trained value.
 
 To avoid this we are using InjectedToolArg.
+
+This below code is not an AI agent because AI agent is totally autonomous
+where it takes all the decisions.
+
+But in this code we have done lots of thing ourselves.
 """
 import json
 from langchain_core.tools import tool, InjectedToolArg
